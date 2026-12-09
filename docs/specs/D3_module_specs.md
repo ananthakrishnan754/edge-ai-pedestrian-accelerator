@@ -16,12 +16,12 @@ Global conventions:
 | # | Module | File | Spec | Code | Verif |
 |---|--------|------|------|------|-------|
 | 1 | `acc_params` | `rtl/acc_params.vh` | ✅ | ✅ | n/a |
-| 2 | `rst_sync` | `rtl/rst_sync.v` | ✅ | — | — |
+| 2 | `rst_sync` | `rtl/rst_sync.v` | ✅ | ✅ | n/a |
 | 3 | `pe` | `rtl/pe.v` | ✅ | ✅ | ✅ |
-| 4 | `systolic_array` | `rtl/systolic_array.v` | ✅ | — | — |
+| 4 | `systolic_array` | `rtl/systolic_array.v` | ✅ | ✅ | ✅ |
 | 5 | `act_edge_buf` | `rtl/act_edge_buf.v` | ✅ | — | — |
 | 6 | `addr_gen` | `rtl/addr_gen.v` | ✅ | — | — |
-| 7 | `post_unit` | `rtl/post_unit.v` | ✅ | — | — |
+| 7 | `post_unit` | `rtl/post_unit.v` | ✅ | ✅ | ✅ (requant; pool/transpose pending) |
 | 8 | `sram_if` | `rtl/sram_if.v` | ✅ | — | — |
 | 9 | `ctrl_fsm` | `rtl/ctrl_fsm.v` | ✅ | — | — |
 | 10 | `axi_lite_slave` | `rtl/axi_lite_slave.v` | ✅ | — | — |
