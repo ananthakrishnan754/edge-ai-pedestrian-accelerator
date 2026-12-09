@@ -1,0 +1,44 @@
+# Build / simulation outputs
+*.log
+*.vcd
+*.fst
+*.wlf
+*.vpd
+*.saif
+*.fsdb
+
+# Physical design artifacts (generated)
+*.def
+*.gds
+*.gds2
+*.oas
+*.spef
+*.sdf
+*.lef
+*.lib
+*.db
+pd/work/
+pd/out/
+pd/runs/
+runs/
+
+# Tool / synth
+*.bit
+*.dcp
+.Xil/
+synth/
+*.str
+*.jou
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
