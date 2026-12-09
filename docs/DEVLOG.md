@@ -1,0 +1,71 @@
+# Development Log
+
+Running log of what was built, what broke, how it was fixed, and why decisions were made.
+Newest section at the bottom.
+
+---
+
+## Session 1 — Foundations & first verified modules
+
+### Decisions locked
+- **ASIC, RTL-to-GDSII** (not FPGA). Deliverable = GDSII + signoff.
+- **Node = GF180MCU 180nm** (real, open PDK; works in OpenLane/OpenROAD + Cadence).
+  Rejected 45nm/90nm: no practical open PDK (real 45/90nm is NDA). Chosen for practicality.
+- **Memory shrunk 128 KB -> 64 KB** and **parameterized** (`P_FBUF_KB`, `P_WBUF_KB`);
+  default input 64x64. Why: 180nm cells are large, memory would dominate die area; smaller
+  buffers simulate faster and are easier to verify; can raise params later.
+- **Output-stationary 8x8 array, INT8/INT32** (per literature survey).
+
+### Step: `pe.v` (processing element)
+- Built output-stationary PE: registered a/w (skew), INT32 acc, drain pass-through.
+- **Bug:** first test showed acc=0 every cycle. **Cause:** `acc_out` was
+  `mode ? acc_reg : 0`, so the accumulator was invisible in compute mode.
+- **Fix:** `acc_out = acc_reg` (array consumes it only during drain). D3 updated.
+- **Result:** 64 signed-INT8 vectors bit-exact; drain clears. Verilator lint clean.
+
+### Step: `systolic_array.v`
+- 8x8 mesh + **triangular edge skew** (row i delayed i, col j delayed j) so tap k's
+  activation and weight meet at PE(i,j). Drain shifts psums south, row 7 first.
+- **Decision:** implement skew with per-row shift chains and select `a_s[i][i-1]`
+  (delay = i) — one shift chain of depth 7 per row, no special-case generate.
+- **Result:** K=16 random taps -> 64 psums == sum_k A[k][i]*W[k][j], bit-exact (first try).
+
+### Step: `post_unit.v`
+- 8-lane requant: S0 = (psum+bias)*M0 (32x32->64), S1 = round(+2^(n-1)), `>>>n`,
+  saturate[-128,127], ReLU. Two-stage pipeline.
+- **Decision:** rounding as `+2^(n-1)` then arithmetic shift (matches D2 §10; simpler than
+  round-half-even, documented for bit-exactness).
+- **Result:** 32 vectors x 8 lanes bit-exact (first try). This covers the per-tensor
+  requant; transpose + fused 2x2 pool still pending.
+
+### Step: `acc_top.v` — single 3x3 conv layer integration
+- Path: behavioral imem/wmem -> systolic_array -> post_unit -> omem.
+- **Design decisions (and why):**
+  - **Behavioral per-byte memories** instead of the 64-bit banked SRAM + edge buffer:
+    the edge buffer/addr_gen exist to *optimize* 64-bit unaligned reads; for **functional
+    bit-exact verification** a per-byte model is correct and far simpler. Banked SRAM +
+    edge buffer/addr_gen are the next optimization step, not a functional requirement.
+  - **Reuse the verified array's internal skew**: acc_top just presents tap k's activations
+    (row i) and weights (col j) each cycle; no separate skew in the controller.
+  - **Channel-group lanes:** during drain, the 8 columns (8 output channels) are exactly the
+    8 post_unit lanes for one x-position -> clean mapping, no transpose needed for this path.
+  - **Drain x mapping:** drain step d emits row 7-d, so x = x0 + 7 - d (verified against
+    golden; if it had been mirrored we'd have seen mismatches and flipped to x0+d).
+  - **WAITP = 3 cycles** after drain to cover post_unit's 2-cycle latency before advancing
+    the tile (so the last writes use the correct g/y/x).
+- **Result:** `ACC_TOP PASSED : 512 outputs bit-exact` on the first run (H=8,W=8,CIN=1,
+  COUT=8, M0=256, n=14, ReLU).
+
+### Status
+Verified bit-exact: **PE, systolic_array, post_unit (requant), acc_top (one conv layer)**.
+
+### Known simplifications / next
+1. Multi-channel test (CIN>1, COUT>16) — code is general; add a formal test.
+2. Fused 2x2 max-pool + transpose in post_unit; FC/1x1 mode.
+3. Multi-layer sequencing (host/SM) + AXI4-Lite slave (D4) + banked SRAM (sram_if).
+4. Then: lint+coverage gate, synthesis, DFT, PD, signoff (OpenROAD/Cadence), GDSII.
+
+### Reproduce
+```
+cd sim && ./run_all.sh   # PE + array + post (+ acc when wired in)
+```

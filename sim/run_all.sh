@@ -18,4 +18,9 @@ python3 gen_post_vectors.py
 iverilog -g2012 -o tb_post.vvp ../rtl/post_unit.v tb_post.v
 vvp tb_post.vvp
 
+echo "===== ACC_TOP (single conv layer) ====="
+python3 gen_acc_vectors.py
+iverilog -g2012 -o tb_acc.vvp ../rtl/pe.v ../rtl/systolic_array.v ../rtl/post_unit.v ../rtl/acc_top.v tb_acc.v
+vvp tb_acc.vvp
+
 echo "ALL MODULE TESTS PASSED"
