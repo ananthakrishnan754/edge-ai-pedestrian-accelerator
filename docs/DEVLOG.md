@@ -56,8 +56,17 @@ Newest section at the bottom.
 - **Result:** `ACC_TOP PASSED : 512 outputs bit-exact` on the first run (H=8,W=8,CIN=1,
   COUT=8, M0=256, n=14, ReLU).
 
+### Step: multi-channel / multi-group test
+- Parameterized gen + TB (`H W CIN COUT`), ran a second config: H=8,W=16,CIN=2,COUT=16
+  (2 channel groups, 18 taps).
+- **Result:** `ACC_TOP PASSED : 2048 outputs bit-exact`. Confirms the Cin loop, the
+  Cout/8 group loop, and multi-tile (W=16 -> 2 x-tiles) all generalize.
+- **Decision:** keep both configs in the test flow (config1 default for speed; config2
+  for coverage).
+
 ### Status
-Verified bit-exact: **PE, systolic_array, post_unit (requant), acc_top (one conv layer)**.
+Verified bit-exact: **PE, systolic_array, post_unit (requant), acc_top (one conv layer,
+single- and multi-channel/multi-group)**.
 
 ### Known simplifications / next
 1. Multi-channel test (CIN>1, COUT>16) — code is general; add a formal test.

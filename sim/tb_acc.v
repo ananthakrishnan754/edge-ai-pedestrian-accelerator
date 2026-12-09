@@ -1,7 +1,8 @@
 // tb_acc.v — load memories, run acc_top, compare omem to golden (single conv layer)
 `timescale 1ns/1ps
-module tb_acc;
-    localparam H=8, W=8, CIN=1, COUT=8;
+module tb_acc #(
+    parameter H=8, W=8, CIN=1, COUT=8
+);
     localparam IN_SZ = H*W*CIN;
     localparam W_SZ  = COUT*CIN*9;
     localparam OUT_SZ= H*W*COUT;
