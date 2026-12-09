@@ -22,6 +22,11 @@ pd/out/
 pd/runs/
 runs/
 
+# Sim artifacts
+*.vvp
+*.vcd
+sim/*.hex
+
 # Tool / synth
 *.bit
 *.dcp
