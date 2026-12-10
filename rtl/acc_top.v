@@ -55,7 +55,7 @@ module acc_top #(
     reg signed [7:0] act_arr [0:7];
     reg signed [7:0] wgt_arr [0:7];
     reg signed [31:0] bias_arr [0:7];
-    reg signed [7:0]  feed_x;
+    reg [15:0]        feed_x;
 
     always @(*) begin
         c_i   = k / 9;
@@ -104,7 +104,7 @@ module acc_top #(
     );
 
     // 2-cycle x tracking to align with post_unit latency
-    reg [3:0] fx1, fx2;
+    reg [15:0] fx1, fx2;
     reg       fv1, fv2;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin fx1 <= 0; fx2 <= 0; fv1 <= 0; fv2 <= 0; end

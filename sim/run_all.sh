@@ -43,4 +43,10 @@ echo "===== AXI_LITE_SLAVE ====="
 iverilog -g2012 -o tb_axi.vvp ../rtl/axi_lite_slave.v tb_axi_lite_slave.v
 vvp tb_axi.vvp
 
+
+echo "===== ACC_TOP (64x64 sweep) ====="
+python3 gen_acc_vectors.py 64 64 1 8 >/dev/null
+iverilog -g2012 -Ptb_acc.H=64 -Ptb_acc.W=64 -Ptb_acc.CIN=1 -Ptb_acc.COUT=8 -o tb_acc64.vvp ../rtl/pe.v ../rtl/systolic_array.v ../rtl/post_unit.v ../rtl/acc_top.v tb_acc.v
+vvp tb_acc64.vvp
+
 echo "ALL MODULE TESTS PASSED"

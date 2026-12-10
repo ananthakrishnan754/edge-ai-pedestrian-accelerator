@@ -127,3 +127,15 @@ axi_lite_slave, acc_top (conv layer), rst_sync, acc_params.
 - post_unit: fuse 2x2 max-pool + transpose (requant already verified).
 - FC/1x1 mode; multi-layer sequencing; integrate AXI/SRAM/addr_gen into the top.
 Then: lint+coverage gate -> synthesis -> DFT -> PD -> signoff -> GDSII (your toolchain).
+
+---
+
+## Session 1d — width truncation + negative-M0 fixes (code review)
+
+- **acc_top `feed_x` / `fx1` / `fx2`:** were `[7:0]` / `[3:0]`. The 4-bit `fx1/fx2` truncated
+  the output x-index modulo 16, so any `W > 16` (e.g., the 64x64 default) wrote outputs to
+  the wrong columns. **Fix:** widen to `[15:0]`. Verified: `64x64 CIN1 COUT8 -> 32768 outputs
+  bit-exact`.
+- **gen_acc_vectors `params.hex`:** negative `M0` printed a `-` sign, breaking `$readmemh`.
+  **Fix:** mask to 32 bits (`M0 & 0xFFFFFFFF`) so it is two's complement.
+- Added the 64x64 sweep to `sim/run_all.sh`.

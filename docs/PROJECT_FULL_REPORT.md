@@ -44,8 +44,14 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
 ├─ README.md
 ├─ constraints/
 ├─ docs/
+  ├─ ARCHITECTURE_BLOCK_DIAGRAM.md
   ├─ DEVLOG.md
+  ├─ PROJECT_FULL_REPORT.md
+  ├─ make_arch_diagram.py
   ├─ make_full_report.py
+  ├─ diagrams/
+    ├─ asic_accel.png
+    ├─ asic_system.png
   ├─ specs/
     ├─ 01_literature_survey.md
     ├─ 02_architecture.md
@@ -90,6 +96,7 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
   ├─ tb_acc.v
   ├─ tb_acc.vvp
   ├─ tb_acc2.vvp
+  ├─ tb_acc64.vvp
   ├─ tb_act_edge_buf.v
   ├─ tb_addr.vvp
   ├─ tb_addr_gen.v
@@ -117,6 +124,73 @@ Data path: `camera -> pre-process -> [CNN Accelerator IP] -> post-process(NMS) -
 Accelerator: `imem/wmem -> systolic_array(8x8) -> post_unit(requant/ReLU) -> omem`, with `ctrl_fsm`, `addr_gen`, `act_edge_buf`, `sram_if`, `axi_lite_slave` as support.
 
 Full micro-architecture: `docs/specs/02_architecture.md`. Module specs: `docs/specs/D3_module_specs.md`. Register map: `docs/specs/D4_register_map.md`. Verification plan: `docs/specs/D5_verification_plan.md`.
+
+# Architecture — Block Diagram (block-by-block, arrow-by-arrow)
+
+## 1. System context
+
+![System context](diagrams/asic_system.png)
+
+The dashed boundary is the **ASIC** (`acc_top`). Off-chip / host / future blocks:
+
+- **Camera / Video** — image source (dashcam or recorded clip).
+- **Pre-process** — RGB/YUV conversion, resize, fixed-point normalize. (ASIC pass: a
+  separate pre-process IP or done on the host; currently assumed done before the IP.)
+- **acc_top** — the CNN convolution accelerator **ASIC** (this repository).
+- **Post-process (host CPU)** — bounding-box decode + NMS; runs on the RISC-V host.
+- **Output / Display** — boxes + warning.
+- **Host CPU (AXI4-Lite)** — configures `acc_top`, loads weights/input, reads results.
+
+Only `acc_top` is taped out; the rest is the surrounding system.
+
+## 2. Accelerator micro-architecture
+
+![Accelerator datapath](diagrams/asic_accel.png)
+
+### Blocks
+
+| Block | Role |
+|-------|------|
+| **IMEM / WMEM** | Behavioral SRAM: input feature map (CHW) and weights `[co][c][ky][kx]` + biases. Host-loaded. ASIC pass: banked SRAM macros via `sram_if`. |
+| **operand gather** (`addr_gen` + `act_edge_buf`) | Computes activation address + zero-pad valid + weight address; assembles the sliding 8-byte window. Outputs `act[0:7]` (row i) and `wgt[0:7]` (col j) for tap k. |
+| **systolic_array** | 8×8 output-stationary INT8 MAC mesh with triangular edge skew. `acc[i][j] += a*w`; drains 8 rows south. |
+| **post_unit** | 8-lane requant `S0=(psum+bias)*M0`, `S1=round(>>n)`, saturate `[-128,127]`, ReLU → int8. |
+| **OMEM** | Output feature map (int8); host reads it. |
+| **ctrl_fsm** | Nested-loop sequencer (`g → y → x0 → tap`); drives `mode` (compute/drain), enables, addresses. |
+| **axi_lite_slave** | AXI4-Lite regfile (D4), host memory-window writes (SLVERR while busy), status / `done_irq`. |
+
+### Arrow-by-arrow
+
+1. **IMEM/WMEM → operand gather** (solid): one activation word and one weight word are read
+   for the current tap `k`.
+2. **operand gather → systolic_array** (solid): `act[0:7]` for the 8 output x-positions
+   (row i) and `wgt[0:7]` for the 8 output channels (col j) of tap `k`.
+3. **systolic_array → post_unit** (solid): after `K` taps + flush, the **drain** emits 8
+   partial sums per cycle — the 8 output channels for one x-row (`x = x0 + 7 - d`).
+4. **post_unit → OMEM** (solid): 8 requantized/ReLU'd int8 bytes (8 channels) written for
+   that x-position.
+5. **ctrl_fsm → gather / array / post** (dashed): addresses, read enables, and
+   compute/drain `mode` for the current tile.
+6. **axi_lite_slave → IMEM/WMEM** (dashed): host load window (weights once; input per frame);
+   writes return SLVERR while `busy`.
+7. **axi_lite_slave ↔ ctrl_fsm** (dashed): config regs (`LAYER_CFG`, `QUANT_M0/SHIFT`),
+   `start`, `STATUS`, `done_irq`.
+
+### One tile, narrated (what the arrows do over time)
+
+For a fixed channel-group `g`, output row `y`, and x-tile `x0`:
+
+1. `ctrl_fsm` sets `mode=compute` and `k=0`.
+2. Arrows **1–2** stream tap `k` into the array every cycle; `k` advances `0 → K-1`
+   (arrow 5 supplies addresses/enables).
+3. `ctrl_fsm` feeds `FLUSH = K+16` zero taps so the systolic wavefront empties.
+4. `ctrl_fsm` sets `mode=drain`; over 8 cycles arrow **3** delivers each x-row's 8 psums to
+   `post_unit`, and arrow **4** writes the 8 int8 results to `OMEM`.
+5. `ctrl_fsm` advances `x0 → y → g` (arrow 5); repeat until all tiles are done, then raise
+   `done_irq` (arrow 7).
+
+> Result: one 3×3 convolution layer (`stride 1`, `same` pad) — verified bit-exact for
+> 8×8, 8×16, and 64×64 inputs (see the consolidated report §7).
 
 ## 5. RTL source (full)
 
@@ -707,7 +781,7 @@ module acc_top #(
     reg signed [7:0] act_arr [0:7];
     reg signed [7:0] wgt_arr [0:7];
     reg signed [31:0] bias_arr [0:7];
-    reg signed [7:0]  feed_x;
+    reg [15:0]        feed_x;
 
     always @(*) begin
         c_i   = k / 9;
@@ -756,7 +830,7 @@ module acc_top #(
     );
 
     // 2-cycle x tracking to align with post_unit latency
-    reg [3:0] fx1, fx2;
+    reg [15:0] fx1, fx2;
     reg       fv1, fv2;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin fx1 <= 0; fx2 <= 0; fv1 <= 0; fv2 <= 0; end
@@ -1271,7 +1345,7 @@ open("in.hex", "w").write("\n".join(in_lines) + "\n")
 open("w.hex", "w").write("\n".join(w_lines) + "\n")
 open("bias.hex", "w").write("\n".join(b_lines) + "\n")
 open("exp.hex", "w").write("\n".join(e_lines) + "\n")
-open("params.hex", "w").write(f"{M0:08x}{N:02x}{RELU:01x}\n")
+open("params.hex", "w").write(f"{M0 & 0xFFFFFFFF:08x}{N:02x}{RELU:01x}\n")
 print(f"acc_top golden: H={H} W={W} CIN={CIN} COUT={COUT} in={len(in_lines)} w={len(w_lines)} out={len(e_lines)}")
 ```
 
@@ -1741,6 +1815,12 @@ echo "===== AXI_LITE_SLAVE ====="
 iverilog -g2012 -o tb_axi.vvp ../rtl/axi_lite_slave.v tb_axi_lite_slave.v
 vvp tb_axi.vvp
 
+
+echo "===== ACC_TOP (64x64 sweep) ====="
+python3 gen_acc_vectors.py 64 64 1 8 >/dev/null
+iverilog -g2012 -Ptb_acc.H=64 -Ptb_acc.W=64 -Ptb_acc.CIN=1 -Ptb_acc.COUT=8 -o tb_acc64.vvp ../rtl/pe.v ../rtl/systolic_array.v ../rtl/post_unit.v ../rtl/acc_top.v tb_acc.v
+vvp tb_acc64.vvp
+
 echo "ALL MODULE TESTS PASSED"
 ```
 
@@ -1780,6 +1860,9 @@ tb_addr_gen.v:41: $finish called at 18432000 (1ps)
 ===== AXI_LITE_SLAVE =====
 AXI_LITE_SLAVE PASSED : regfile R/W, byte strobes, SLVERR-while-busy
 tb_axi_lite_slave.v:69: $finish called at 280000 (1ps)
+===== ACC_TOP (64x64 sweep) =====
+ACC_TOP PASSED : 32768 outputs bit-exact (single 3x3 conv layer)
+tb_acc.v:86: $finish called at 277355000 (1ps)
 ALL MODULE TESTS PASSED
 ```
 
@@ -1914,6 +1997,18 @@ axi_lite_slave, acc_top (conv layer), rst_sync, acc_params.
 - post_unit: fuse 2x2 max-pool + transpose (requant already verified).
 - FC/1x1 mode; multi-layer sequencing; integrate AXI/SRAM/addr_gen into the top.
 Then: lint+coverage gate -> synthesis -> DFT -> PD -> signoff -> GDSII (your toolchain).
+
+---
+
+## Session 1d — width truncation + negative-M0 fixes (code review)
+
+- **acc_top `feed_x` / `fx1` / `fx2`:** were `[7:0]` / `[3:0]`. The 4-bit `fx1/fx2` truncated
+  the output x-index modulo 16, so any `W > 16` (e.g., the 64x64 default) wrote outputs to
+  the wrong columns. **Fix:** widen to `[15:0]`. Verified: `64x64 CIN1 COUT8 -> 32768 outputs
+  bit-exact`.
+- **gen_acc_vectors `params.hex`:** negative `M0` printed a `-` sign, breaking `$readmemh`.
+  **Fix:** mask to 32 bits (`M0 & 0xFFFFFFFF`) so it is two's complement.
+- Added the 64x64 sweep to `sim/run_all.sh`.
 
 
 ## 9. How to reproduce / visualize

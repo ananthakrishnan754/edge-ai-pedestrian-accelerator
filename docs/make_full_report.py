@@ -109,6 +109,10 @@ def main():
       "`docs/specs/D3_module_specs.md`. Register map: `docs/specs/D4_register_map.md`. "
       "Verification plan: `docs/specs/D5_verification_plan.md`.\n")
 
+    arch = os.path.join(BASE, "docs", "ARCHITECTURE_BLOCK_DIAGRAM.md")
+    if os.path.exists(arch):
+        a(read(arch) + "\n")
+
     a("## 5. RTL source (full)\n")
     for fn in RTL:
         a("### `rtl/" + fn + "`\n")
