@@ -31,4 +31,16 @@ echo "===== CTRL_FSM ====="
 iverilog -g2012 -o tb_ctrl.vvp ../rtl/ctrl_fsm.v tb_ctrl_fsm.v
 vvp tb_ctrl.vvp
 
+echo "===== ACT_EDGE_BUF ====="
+iverilog -g2012 -o tb_aeb.vvp ../rtl/act_edge_buf.v tb_act_edge_buf.v
+vvp tb_aeb.vvp
+
+echo "===== ADDR_GEN ====="
+iverilog -g2012 -o tb_addr.vvp ../rtl/addr_gen.v tb_addr_gen.v
+vvp tb_addr.vvp
+
+echo "===== AXI_LITE_SLAVE ====="
+iverilog -g2012 -o tb_axi.vvp ../rtl/axi_lite_slave.v tb_axi_lite_slave.v
+vvp tb_axi.vvp
+
 echo "ALL MODULE TESTS PASSED"

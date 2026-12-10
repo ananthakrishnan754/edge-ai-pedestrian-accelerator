@@ -19,13 +19,13 @@ Global conventions:
 | 2 | `rst_sync` | `rtl/rst_sync.v` | ✅ | ✅ | n/a |
 | 3 | `pe` | `rtl/pe.v` | ✅ | ✅ | ✅ |
 | 4 | `systolic_array` | `rtl/systolic_array.v` | ✅ | ✅ | ✅ |
-| 5 | `act_edge_buf` | `rtl/act_edge_buf.v` | ✅ | — | — |
-| 6 | `addr_gen` | `rtl/addr_gen.v` | ✅ | — | — |
+| 5 | `act_edge_buf` | `rtl/act_edge_buf.v` | ✅ | ✅ | ✅ |
+| 6 | `addr_gen` | `rtl/addr_gen.v` | ✅ | ✅ | ✅ (18,432 exhaustive) |
 | 7 | `post_unit` | `rtl/post_unit.v` | ✅ | ✅ | ✅ (requant; pool/transpose pending) |
 | 8 | `sram_if` | `rtl/sram_if.v` | ✅ | ✅ | ✅ (behavioral SRAM) |
 | 9 | `ctrl_fsm` | `rtl/ctrl_fsm.v` | ✅ | ✅ | ✅ (loop sequencer) |
-| 10 | `axi_lite_slave` | `rtl/axi_lite_slave.v` | ✅ | — | — |
-| 11 | `acc_top` | `rtl/acc_top.v` | ✅ | — | — |
+| 10 | `axi_lite_slave` | `rtl/axi_lite_slave.v` | ✅ | ✅ | ✅ |
+| 11 | `acc_top` | `rtl/acc_top.v` | ✅ | ✅ | ✅ (conv layer, 1- & multi-channel) |
 
 ---
 

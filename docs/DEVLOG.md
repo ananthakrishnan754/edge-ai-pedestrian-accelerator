@@ -97,3 +97,33 @@ cd sim && ./run_all.sh   # PE + array + post (+ acc when wired in)
 ### Status
 Built + verified: **pe, systolic_array, post_unit (requant), acc_top (conv), sram_if, ctrl_fsm, rst_sync**.
 Still to write + verify: **act_edge_buf, addr_gen, axi_lite_slave**.
+
+---
+
+## Session 1c — remaining modules (all modules now verified)
+
+### Step: `act_edge_buf`
+- 3-word shift buffer + byte mux for kx=0/1/2 (unaligned windows).
+- **Bug (testbench, not RTL):** first run failed ~53 cases. Cause: the TB issued
+  `@(negedge clk)` inside the 3-way kx loop, so registers shifted between kx checks and the
+  window was one word ahead. **Fix:** set kx and check all three combinationally in the same
+  cycle (no clock edge between). Then PASS over 20 words.
+- Lesson logged: combinational output -> test all selects without advancing the clock.
+
+### Step: `addr_gen`
+- Combinational tap address generator (act addr + pad-valid + weight addr).
+- **Result:** `ADDR_GEN PASSED : 18432 checks exhaustive` (CIN=2,H=4,W=16,NUMG=2), compared
+  to the spec formulas. This is the factored version of acc_top's inline addressing.
+
+### Step: `axi_lite_slave`
+- AXI4-Lite regfile (0x00..0x3C) + memory window; **SLVERR on window write while busy**.
+- **Result:** `AXI_LITE_SLAVE PASSED` (regfile R/W, byte strobes, SLVERR-while-busy), first try.
+
+### Status — ALL MODULES CODE + VERIFIED
+pe, systolic_array, act_edge_buf, addr_gen, post_unit (requant), sram_if, ctrl_fsm,
+axi_lite_slave, acc_top (conv layer), rst_sync, acc_params.
+
+### Remaining functional features (before synthesis)
+- post_unit: fuse 2x2 max-pool + transpose (requant already verified).
+- FC/1x1 mode; multi-layer sequencing; integrate AXI/SRAM/addr_gen into the top.
+Then: lint+coverage gate -> synthesis -> DFT -> PD -> signoff -> GDSII (your toolchain).
