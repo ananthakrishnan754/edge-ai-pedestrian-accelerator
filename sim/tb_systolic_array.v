@@ -70,4 +70,9 @@ module tb_systolic_array;
             $display("SYSTOLIC ARRAY FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_systolic_array.vcd");
+        $dumpvars(0, tb_systolic_array);
+    end
 endmodule

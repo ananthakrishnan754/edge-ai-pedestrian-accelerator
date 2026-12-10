@@ -87,3 +87,45 @@ iverilog -g2012 -o wf_pe.vvp ../rtl/pe.v wf_pe.v && vvp wf_pe.vvp
 python3 vcd_to_png.py wf_pe.vcd ../docs/diagrams/wave_pe.png \
     clk mode wf_pe.a_in wf_pe.w_in wf_pe.dut.a_reg wf_pe.dut.acc_reg wf_pe.dut.acc_out
 ```
+
+## 4. Vivado xsim waveforms (one per module testbench)
+
+Actual **Vivado xsim 2026.1 UI** captures (Simulation window, Wave pane, Zoom Fit).
+Reproduce per TB: open the TB, `Run Simulation` (or `xsim <snap> -gui`), add the signals,
+run, then **Zoom Fit**.
+
+### tb_pe
+![tb_pe](diagrams/vivado_tb_pe.png)
+clk, mode, a_in/w_in taps, a_reg (lags a_in by one cycle), acc_reg/acc_out accumulating.
+
+### tb_systolic_array
+![tb_systolic_array](diagrams/vivado_tb_systolic_array.png)
+clk, mode, 64-bit act_in/wgt_in buses, 256-bit psum_out bus (drain).
+
+### tb_post
+![tb_post](diagrams/vivado_tb_post.png)
+clk, valid_in/valid_out, M0, n, q_out (requant/ReLU pipeline).
+
+### tb_acc
+![tb_acc](diagrams/vivado_tb_acc.png)
+clk, state, k, d, g, y, x0, post_valid_out — one 3x3 conv tile schedule.
+
+### tb_sram_if
+![tb_sram_if](diagrams/vivado_tb_sram_if.png)
+clk, we, re, raddr, rvalid (1-cycle synchronous read).
+
+### tb_ctrl_fsm
+![tb_ctrl_fsm](diagrams/vivado_tb_ctrl_fsm.png)
+clk, start, g/y/xt/k loop counters, done.
+
+### tb_act_edge_buf
+![tb_act_edge_buf](diagrams/vivado_tb_act_edge_buf.png)
+clk, kx, a_win (sliding-window aligner).
+
+### tb_addr_gen
+![tb_addr_gen](diagrams/vivado_tb_addr_gen.png)
+g, y, x0, k, act_addr, act_valid, wgt_addr (address/datapath).
+
+### tb_axi_lite_slave
+![tb_axi_lite_slave](diagrams/vivado_tb_axi_lite_slave.png)
+clk, AW/W/B/AR/R handshakes, s_rdata (0xDEADBEEF / 0xABCD).

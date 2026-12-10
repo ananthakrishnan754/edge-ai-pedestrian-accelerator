@@ -1,0 +1,1 @@
+"tb_sram_if" -debug "typical" -s "tb_sram_if_sim" 

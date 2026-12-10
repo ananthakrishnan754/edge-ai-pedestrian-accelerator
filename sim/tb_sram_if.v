@@ -55,4 +55,9 @@ module tb_sram_if;
         else           $display("SRAM_IF FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_sram_if.vcd");
+        $dumpvars(0, tb_sram_if);
+    end
 endmodule

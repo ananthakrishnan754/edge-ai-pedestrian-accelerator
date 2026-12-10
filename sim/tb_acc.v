@@ -85,4 +85,9 @@ module tb_acc #(
         else           $display("ACC_TOP FAILED : %0d mismatches", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_acc.vcd");
+        $dumpvars(0, tb_acc);
+    end
 endmodule

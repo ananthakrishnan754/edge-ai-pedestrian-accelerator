@@ -1,0 +1,1 @@
+"tb_acc" -debug "typical" -s "tb_acc_sim" 

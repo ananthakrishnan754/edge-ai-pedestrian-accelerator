@@ -68,4 +68,9 @@ module tb_axi_lite_slave;
         else           $display("AXI_LITE_SLAVE FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_axi_lite_slave.vcd");
+        $dumpvars(0, tb_axi_lite_slave);
+    end
 endmodule

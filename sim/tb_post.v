@@ -66,4 +66,9 @@ module tb_post;
             $display("POST UNIT FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_post.vcd");
+        $dumpvars(0, tb_post);
+    end
 endmodule

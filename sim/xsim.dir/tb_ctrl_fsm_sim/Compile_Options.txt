@@ -1,0 +1,1 @@
+"tb_ctrl_fsm" -debug "typical" -s "tb_ctrl_fsm_sim" 

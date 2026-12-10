@@ -40,4 +40,9 @@ module tb_addr_gen;
         else           $display("ADDR_GEN FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_addr_gen.vcd");
+        $dumpvars(0, tb_addr_gen);
+    end
 endmodule

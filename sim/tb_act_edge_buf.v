@@ -50,4 +50,9 @@ module tb_act_edge_buf;
         else           $display("ACT_EDGE_BUF FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_act_edge_buf.vcd");
+        $dumpvars(0, tb_act_edge_buf);
+    end
 endmodule

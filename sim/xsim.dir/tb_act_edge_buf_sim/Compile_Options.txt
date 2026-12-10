@@ -1,0 +1,1 @@
+"tb_act_edge_buf" -debug "typical" -s "tb_act_edge_buf_sim" 

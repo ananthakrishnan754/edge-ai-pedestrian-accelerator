@@ -52,7 +52,25 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
   ├─ diagrams/
     ├─ asic_accel.png
     ├─ asic_system.png
+    ├─ vivado_tb_acc.png
+    ├─ vivado_tb_act_edge_buf.png
+    ├─ vivado_tb_addr_gen.png
+    ├─ vivado_tb_axi_lite_slave.png
+    ├─ vivado_tb_ctrl_fsm.png
+    ├─ vivado_tb_pe.png
+    ├─ vivado_tb_post.png
+    ├─ vivado_tb_sram_if.png
+    ├─ vivado_tb_systolic_array.png
     ├─ wave_pe.png
+    ├─ wave_tb_acc.png
+    ├─ wave_tb_act_edge_buf.png
+    ├─ wave_tb_addr_gen.png
+    ├─ wave_tb_axi_lite_slave.png
+    ├─ wave_tb_ctrl_fsm.png
+    ├─ wave_tb_pe.png
+    ├─ wave_tb_post.png
+    ├─ wave_tb_sram_if.png
+    ├─ wave_tb_systolic_array.png
   ├─ specs/
     ├─ 01_literature_survey.md
     ├─ 02_architecture.md
@@ -80,46 +98,331 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
   ├─ sram_if.v
   ├─ systolic_array.v
 ├─ sim/
-  ├─ a.hex
-  ├─ act.hex
-  ├─ bias.hex
-  ├─ exp.hex
-  ├─ final.hex
+  ├─ acc_bias.hex
+  ├─ acc_exp.hex
+  ├─ acc_in.hex
+  ├─ acc_params.hex
+  ├─ acc_sim.wdb
+  ├─ acc_w.hex
+  ├─ arr_act.hex
+  ├─ arr_exp.hex
+  ├─ arr_wgt.hex
   ├─ gen_acc_vectors.py
   ├─ gen_array_vectors.py
   ├─ gen_pe_vectors.py
   ├─ gen_post_vectors.py
-  ├─ in.hex
-  ├─ params.hex
-  ├─ psum.hex
+  ├─ hs_err_pid133101.log
+  ├─ hs_err_pid135994.log
+  ├─ hs_err_pid136958.log
+  ├─ hs_err_pid138074.log
+  ├─ hs_err_pid139370.log
+  ├─ hs_err_pid139958.log
+  ├─ hs_err_pid140586.log
+  ├─ hs_err_pid141201.log
+  ├─ hs_err_pid141876.log
+  ├─ hs_err_pid142548.log
+  ├─ hs_err_pid143280.log
+  ├─ hs_err_pid144038.log
+  ├─ hs_err_pid144836.log
+  ├─ pe_a.hex
+  ├─ pe_exp.hex
+  ├─ pe_final.hex
+  ├─ pe_w.hex
+  ├─ post_bias.hex
+  ├─ post_exp.hex
+  ├─ post_params.hex
+  ├─ post_psum.hex
   ├─ run_all.sh
   ├─ run_pe.sh
+  ├─ run_xsim.sh
   ├─ tb_acc.v
   ├─ tb_acc.vvp
   ├─ tb_acc2.vvp
   ├─ tb_acc64.vvp
+  ├─ tb_acc_sim.wdb
   ├─ tb_act_edge_buf.v
+  ├─ tb_act_edge_buf_sim.wdb
   ├─ tb_addr.vvp
   ├─ tb_addr_gen.v
+  ├─ tb_addr_gen_sim.wdb
   ├─ tb_aeb.vvp
   ├─ tb_arr.vvp
   ├─ tb_axi.vvp
   ├─ tb_axi_lite_slave.v
+  ├─ tb_axi_lite_slave_sim.wdb
   ├─ tb_ctrl.vvp
   ├─ tb_ctrl_fsm.v
+  ├─ tb_ctrl_fsm_sim.wdb
   ├─ tb_pe.v
   ├─ tb_pe.vvp
+  ├─ tb_pe_sim.wdb
   ├─ tb_post.v
   ├─ tb_post.vvp
+  ├─ tb_post_sim.wdb
   ├─ tb_sram.vvp
   ├─ tb_sram_if.v
+  ├─ tb_sram_if_sim.wdb
   ├─ tb_systolic_array.v
+  ├─ tb_systolic_array_sim.wdb
   ├─ vcd_to_png.py
-  ├─ w.hex
+  ├─ vivado_pid133101.str
+  ├─ vivado_pid135994.str
+  ├─ vivado_pid136958.str
+  ├─ vivado_pid138074.str
+  ├─ vivado_pid139370.str
+  ├─ vivado_pid139958.str
+  ├─ vivado_pid140586.str
+  ├─ vivado_pid141201.str
+  ├─ vivado_pid141876.str
+  ├─ vivado_pid142548.str
+  ├─ vivado_pid143280.str
+  ├─ vivado_pid144038.str
+  ├─ vivado_pid144836.str
+  ├─ wave.sh
+  ├─ wave_tb_acc.vcd
+  ├─ wave_tb_acc.vvp
+  ├─ wave_tb_act_edge_buf.vcd
+  ├─ wave_tb_act_edge_buf.vvp
+  ├─ wave_tb_addr_gen.vcd
+  ├─ wave_tb_addr_gen.vvp
+  ├─ wave_tb_axi_lite_slave.vcd
+  ├─ wave_tb_axi_lite_slave.vvp
+  ├─ wave_tb_ctrl_fsm.vcd
+  ├─ wave_tb_ctrl_fsm.vvp
+  ├─ wave_tb_pe.vcd
+  ├─ wave_tb_pe.vvp
+  ├─ wave_tb_post.vcd
+  ├─ wave_tb_post.vvp
+  ├─ wave_tb_sram_if.vcd
+  ├─ wave_tb_sram_if.vvp
+  ├─ wave_tb_systolic_array.vcd
+  ├─ wave_tb_systolic_array.vvp
   ├─ wf_pe.v
   ├─ wf_pe.vcd
   ├─ wf_pe.vvp
-  ├─ wgt.hex
+  ├─ xelab.log
+  ├─ xelab.pb
+  ├─ xsim.jou
+  ├─ xsim.log
+  ├─ xsim_141201.backup.jou
+  ├─ xsim_141201.backup.log
+  ├─ xsim_141876.backup.jou
+  ├─ xsim_141876.backup.log
+  ├─ xsim_142548.backup.jou
+  ├─ xsim_142548.backup.log
+  ├─ xsim_143280.backup.jou
+  ├─ xsim_143280.backup.log
+  ├─ xsim_144038.backup.jou
+  ├─ xsim_144038.backup.log
+  ├─ xvlog.log
+  ├─ xvlog.pb
+  ├─ .Xil/
+    ├─ xsim-135994-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-136958-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-138074-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-139370-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-139958-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-140586-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-141201-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-141876-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-142548-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-143280-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-144038-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-144836-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+  ├─ xsim.dir/
+    ├─ xsim.version
+    ├─ acc_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_acc_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_act_edge_buf_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_addr_gen_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_axi_lite_slave_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_ctrl_fsm_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_pe_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_post_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_sram_if_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ tb_systolic_array_sim/
+      ├─ Compile_Options.txt
+      ├─ TempBreakPointFile.txt
+      ├─ xsim.dbg
+      ├─ xsim.mem
+      ├─ xsim.reloc
+      ├─ xsim.rtti
+      ├─ xsim.svtype
+      ├─ xsim.type
+      ├─ xsim.version
+      ├─ xsim.xdbg
+      ├─ xsimSettings.ini
+      ├─ xsim_script.tcl
+      ├─ xsimcrash.log
+      ├─ xsimk
+      ├─ xsimkernel.log
+    ├─ work/
+      ├─ acc_top.sdb
+      ├─ act_edge_buf.sdb
+      ├─ addr_gen.sdb
+      ├─ axi_lite_slave.sdb
+      ├─ ctrl_fsm.sdb
+      ├─ pe.sdb
+      ├─ post_unit.sdb
+      ├─ sram_if.sdb
+      ├─ systolic_array.sdb
+      ├─ tb_acc.sdb
+      ├─ tb_act_edge_buf.sdb
+      ├─ tb_addr_gen.sdb
+      ├─ tb_axi_lite_slave.sdb
+      ├─ tb_ctrl_fsm.sdb
+      ├─ tb_pe.sdb
+      ├─ tb_post.sdb
+      ├─ tb_sram_if.sdb
+      ├─ tb_systolic_array.sdb
+      ├─ work.rlx
 ```
 
 ## 4. Architecture (summary)
@@ -219,6 +522,48 @@ iverilog -g2012 -o wf_pe.vvp ../rtl/pe.v wf_pe.v && vvp wf_pe.vvp
 python3 vcd_to_png.py wf_pe.vcd ../docs/diagrams/wave_pe.png \
     clk mode wf_pe.a_in wf_pe.w_in wf_pe.dut.a_reg wf_pe.dut.acc_reg wf_pe.dut.acc_out
 ```
+
+## 4. Vivado xsim waveforms (one per module testbench)
+
+Actual **Vivado xsim 2026.1 UI** captures (Simulation window, Wave pane, Zoom Fit).
+Reproduce per TB: open the TB, `Run Simulation` (or `xsim <snap> -gui`), add the signals,
+run, then **Zoom Fit**.
+
+### tb_pe
+![tb_pe](diagrams/vivado_tb_pe.png)
+clk, mode, a_in/w_in taps, a_reg (lags a_in by one cycle), acc_reg/acc_out accumulating.
+
+### tb_systolic_array
+![tb_systolic_array](diagrams/vivado_tb_systolic_array.png)
+clk, mode, 64-bit act_in/wgt_in buses, 256-bit psum_out bus (drain).
+
+### tb_post
+![tb_post](diagrams/vivado_tb_post.png)
+clk, valid_in/valid_out, M0, n, q_out (requant/ReLU pipeline).
+
+### tb_acc
+![tb_acc](diagrams/vivado_tb_acc.png)
+clk, state, k, d, g, y, x0, post_valid_out — one 3x3 conv tile schedule.
+
+### tb_sram_if
+![tb_sram_if](diagrams/vivado_tb_sram_if.png)
+clk, we, re, raddr, rvalid (1-cycle synchronous read).
+
+### tb_ctrl_fsm
+![tb_ctrl_fsm](diagrams/vivado_tb_ctrl_fsm.png)
+clk, start, g/y/xt/k loop counters, done.
+
+### tb_act_edge_buf
+![tb_act_edge_buf](diagrams/vivado_tb_act_edge_buf.png)
+clk, kx, a_win (sliding-window aligner).
+
+### tb_addr_gen
+![tb_addr_gen](diagrams/vivado_tb_addr_gen.png)
+g, y, x0, k, act_addr, act_valid, wgt_addr (address/datapath).
+
+### tb_axi_lite_slave
+![tb_axi_lite_slave](diagrams/vivado_tb_axi_lite_slave.png)
+clk, AW/W/B/AR/R handshakes, s_rdata (0xDEADBEEF / 0xABCD).
 
 ## 5. RTL source (full)
 
@@ -952,13 +1297,13 @@ final_acc = exp[-1]          # acc_reg after M edges (used by drain test)
 def h8(x):  return f"{x & 0xFF:02x}"
 def h32(x): return f"{x & 0xFFFFFFFF:08x}"
 
-with open("a.hex", "w") as f:
+with open("pe_a.hex", "w") as f:
     f.write("\n".join(h8(x) for x in a) + "\n")
-with open("w.hex", "w") as f:
+with open("pe_w.hex", "w") as f:
     f.write("\n".join(h8(x) for x in w) + "\n")
-with open("exp.hex", "w") as f:
+with open("pe_exp.hex", "w") as f:
     f.write("\n".join(h32(x) for x in exp) + "\n")
-with open("final.hex", "w") as f:
+with open("pe_final.hex", "w") as f:
     f.write(h32(final_acc) + "\n")
 
 print(f"generated {M} vectors; final_acc={final_acc}")
@@ -1001,10 +1346,10 @@ module tb_pe;
     always #5 clk = ~clk;
 
     initial begin
-        $readmemh("a.hex",   a_mem);
-        $readmemh("w.hex",   w_mem);
-        $readmemh("exp.hex", exp_mem);
-        $readmemh("final.hex", final_mem);
+        $readmemh("pe_a.hex",   a_mem);
+        $readmemh("pe_w.hex",   w_mem);
+        $readmemh("pe_exp.hex", exp_mem);
+        $readmemh("pe_final.hex", final_mem);
 
         // reset
         rst_n = 0; mode = 0;
@@ -1049,6 +1394,11 @@ module tb_pe;
             $display("PE TEST FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_pe.vcd");
+        $dumpvars(0, tb_pe);
+    end
 endmodule
 ```
 
@@ -1081,13 +1431,13 @@ def pack_bytes(vals):
         x |= (v & 0xFF) << (8 * b)
     return f"{x & 0xFFFFFFFFFFFFFFFF:016x}"
 
-with open("act.hex", "w") as f:
+with open("arr_act.hex", "w") as f:
     f.write("\n".join(pack_bytes(A[k]) for k in range(K)) + "\n")
-with open("wgt.hex", "w") as f:
+with open("arr_wgt.hex", "w") as f:
     f.write("\n".join(pack_bytes(W[k]) for k in range(K)) + "\n")
 
 acc = [[sum(A[k][i] * W[k][j] for k in range(K)) for j in range(8)] for i in range(8)]
-with open("exp.hex", "w") as f:
+with open("arr_exp.hex", "w") as f:
     lines = []
     for d in range(8):
         i = 7 - d
@@ -1130,9 +1480,9 @@ module tb_systolic_array;
     always #5 clk = ~clk;
 
     initial begin
-        $readmemh("act.hex", act_mem);
-        $readmemh("wgt.hex", wgt_mem);
-        $readmemh("exp.hex", exp_mem);
+        $readmemh("arr_act.hex", act_mem);
+        $readmemh("arr_wgt.hex", wgt_mem);
+        $readmemh("arr_exp.hex", exp_mem);
 
         rst_n = 0; mode = 0; act_in = 0; wgt_in = 0;
         repeat (2) @(posedge clk);
@@ -1174,6 +1524,11 @@ module tb_systolic_array;
         else
             $display("SYSTOLIC ARRAY FAILED : %0d errors", errors);
         $finish;
+    end
+
+    initial begin
+        $dumpfile("wave_tb_systolic_array.vcd");
+        $dumpvars(0, tb_systolic_array);
     end
 endmodule
 ```
@@ -1235,10 +1590,10 @@ for _ in range(M):
     param_lines.append(f"{M0 & 0xFFFFFFFF:08x}{n:02x}{relu:01x}")
     exp_lines.append(pack8(exp))
 
-open("psum.hex", "w").write("\n".join(psum_lines) + "\n")
-open("bias.hex", "w").write("\n".join(bias_lines) + "\n")
-open("params.hex", "w").write("\n".join(param_lines) + "\n")
-open("exp.hex", "w").write("\n".join(exp_lines) + "\n")
+open("post_psum.hex", "w").write("\n".join(psum_lines) + "\n")
+open("post_bias.hex", "w").write("\n".join(bias_lines) + "\n")
+open("post_params.hex", "w").write("\n".join(param_lines) + "\n")
+open("post_exp.hex", "w").write("\n".join(exp_lines) + "\n")
 print(f"generated {M} post vectors")
 ```
 
@@ -1280,10 +1635,10 @@ module tb_post;
     always #5 clk = ~clk;
 
     initial begin
-        $readmemh("psum.hex", psum_mem);
-        $readmemh("bias.hex", bias_mem);
-        $readmemh("params.hex", param_mem);
-        $readmemh("exp.hex", exp_mem);
+        $readmemh("post_psum.hex", psum_mem);
+        $readmemh("post_bias.hex", bias_mem);
+        $readmemh("post_params.hex", param_mem);
+        $readmemh("post_exp.hex", exp_mem);
 
         rst_n = 0;
         repeat (2) @(posedge clk);
@@ -1314,6 +1669,11 @@ module tb_post;
         else
             $display("POST UNIT FAILED : %0d errors", errors);
         $finish;
+    end
+
+    initial begin
+        $dumpfile("wave_tb_post.vcd");
+        $dumpvars(0, tb_post);
     end
 endmodule
 ```
@@ -1369,11 +1729,11 @@ w_lines = [w8(wgt[co][c][ky][kx]) for co in range(COUT) for c in range(CIN) for 
 b_lines = [f"{b & 0xFFFFFFFF:08x}" for b in bias]
 e_lines = [w8(v) for v in exp]
 
-open("in.hex", "w").write("\n".join(in_lines) + "\n")
-open("w.hex", "w").write("\n".join(w_lines) + "\n")
-open("bias.hex", "w").write("\n".join(b_lines) + "\n")
-open("exp.hex", "w").write("\n".join(e_lines) + "\n")
-open("params.hex", "w").write(f"{M0 & 0xFFFFFFFF:08x}{N:02x}{RELU:01x}\n")
+open("acc_in.hex", "w").write("\n".join(in_lines) + "\n")
+open("acc_w.hex", "w").write("\n".join(w_lines) + "\n")
+open("acc_bias.hex", "w").write("\n".join(b_lines) + "\n")
+open("acc_exp.hex", "w").write("\n".join(e_lines) + "\n")
+open("acc_params.hex", "w").write(f"{M0 & 0xFFFFFFFF:08x}{N:02x}{RELU:01x}\n")
 print(f"acc_top golden: H={H} W={W} CIN={CIN} COUT={COUT} in={len(in_lines)} w={len(w_lines)} out={len(e_lines)}")
 ```
 
@@ -1424,11 +1784,11 @@ module tb_acc #(
     endtask
 
     initial begin
-        $readmemh("in.hex", in_mem);
-        $readmemh("w.hex", w_mem);
-        $readmemh("bias.hex", b_mem);
-        $readmemh("exp.hex", exp_mem);
-        $readmemh("params.hex", param_mem);
+        $readmemh("acc_in.hex", in_mem);
+        $readmemh("acc_w.hex", w_mem);
+        $readmemh("acc_bias.hex", b_mem);
+        $readmemh("acc_exp.hex", exp_mem);
+        $readmemh("acc_params.hex", param_mem);
         M0 = $signed(param_mem[0][43:12]);
         n  = param_mem[0][9:4];
         relu_en = param_mem[0][3:0] != 0;
@@ -1468,6 +1828,11 @@ module tb_acc #(
         if (errors==0) $display("ACC_TOP PASSED : %0d outputs bit-exact (single 3x3 conv layer)", OUT_SZ);
         else           $display("ACC_TOP FAILED : %0d mismatches", errors);
         $finish;
+    end
+
+    initial begin
+        $dumpfile("wave_tb_acc.vcd");
+        $dumpvars(0, tb_acc);
     end
 endmodule
 ```
@@ -1534,6 +1899,11 @@ module tb_sram_if;
         else           $display("SRAM_IF FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_sram_if.vcd");
+        $dumpvars(0, tb_sram_if);
+    end
 endmodule
 ```
 
@@ -1585,6 +1955,11 @@ module tb_ctrl_fsm;
         if (errors==0) $display("CTRL_FSM PASSED : %0d taps in correct nested order, done set", taps);
         else           $display("CTRL_FSM FAILED : %0d errors", errors);
         $finish;
+    end
+
+    initial begin
+        $dumpfile("wave_tb_ctrl_fsm.vcd");
+        $dumpvars(0, tb_ctrl_fsm);
     end
 endmodule
 ```
@@ -1646,6 +2021,11 @@ module tb_act_edge_buf;
         else           $display("ACT_EDGE_BUF FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_act_edge_buf.vcd");
+        $dumpvars(0, tb_act_edge_buf);
+    end
 endmodule
 ```
 
@@ -1695,6 +2075,11 @@ module tb_addr_gen;
         if (errors==0) $display("ADDR_GEN PASSED : %0d checks exhaustive", checks);
         else           $display("ADDR_GEN FAILED : %0d errors", errors);
         $finish;
+    end
+
+    initial begin
+        $dumpfile("wave_tb_addr_gen.vcd");
+        $dumpvars(0, tb_addr_gen);
     end
 endmodule
 ```
@@ -1774,6 +2159,11 @@ module tb_axi_lite_slave;
         else           $display("AXI_LITE_SLAVE FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_axi_lite_slave.vcd");
+        $dumpvars(0, tb_axi_lite_slave);
+    end
 endmodule
 ```
 
@@ -1849,6 +2239,8 @@ python3 gen_acc_vectors.py 64 64 1 8 >/dev/null
 iverilog -g2012 -Ptb_acc.H=64 -Ptb_acc.W=64 -Ptb_acc.CIN=1 -Ptb_acc.COUT=8 -o tb_acc64.vvp ../rtl/pe.v ../rtl/systolic_array.v ../rtl/post_unit.v ../rtl/acc_top.v tb_acc.v
 vvp tb_acc64.vvp
 
+python3 gen_acc_vectors.py >/dev/null   # restore default 8x8 conv vectors
+
 echo "ALL MODULE TESTS PASSED"
 ```
 
@@ -1859,36 +2251,46 @@ echo "ALL MODULE TESTS PASSED"
 ```
 ===== PE =====
 generated 64 vectors; final_acc=16349
+VCD info: dumpfile wave_tb_pe.vcd opened for output.
 PE TEST PASSED : 64 compute vectors bit-exact, drain clears OK
 tb_pe.v:79: $finish called at 751000 (1ps)
 ===== SYSTOLIC ARRAY =====
 generated K=16 taps; sample acc[0][0]=6318 acc[7][7]=29685
+VCD info: dumpfile wave_tb_systolic_array.vcd opened for output.
 SYSTOLIC ARRAY PASSED : 64 psums bit-exact (K=16 taps)
 tb_systolic_array.v:71: $finish called at 911000 (1ps)
 ===== POST UNIT =====
 generated 32 post vectors
+VCD info: dumpfile wave_tb_post.vcd opened for output.
 POST UNIT PASSED : 32 vectors x 8 lanes bit-exact
 tb_post.v:67: $finish called at 981000 (1ps)
 ===== ACC_TOP (single conv layer) =====
 acc_top golden: H=8 W=8 CIN=1 COUT=8 in=64 w=72 out=512
+VCD info: dumpfile wave_tb_acc.vcd opened for output.
 ACC_TOP PASSED : 512 outputs bit-exact (single 3x3 conv layer)
 tb_acc.v:86: $finish called at 5195000 (1ps)
 ===== SRAM_IF =====
+VCD info: dumpfile wave_tb_sram_if.vcd opened for output.
 SRAM_IF PASSED : full + byte-enable writes, 1-cycle read
 tb_sram_if.v:56: $finish called at 400000 (1ps)
 ===== CTRL_FSM =====
+VCD info: dumpfile wave_tb_ctrl_fsm.vcd opened for output.
 CTRL_FSM PASSED : 48 taps in correct nested order, done set
 tb_ctrl_fsm.v:43: $finish called at 526000 (1ps)
 ===== ACT_EDGE_BUF =====
+VCD info: dumpfile wave_tb_act_edge_buf.vcd opened for output.
 ACT_EDGE_BUF PASSED : windows kx=0,1,2 correct over 20 words
 tb_act_edge_buf.v:51: $finish called at 228000 (1ps)
 ===== ADDR_GEN =====
+VCD info: dumpfile wave_tb_addr_gen.vcd opened for output.
 ADDR_GEN PASSED : 18432 checks exhaustive
 tb_addr_gen.v:41: $finish called at 18432000 (1ps)
 ===== AXI_LITE_SLAVE =====
+VCD info: dumpfile wave_tb_axi_lite_slave.vcd opened for output.
 AXI_LITE_SLAVE PASSED : regfile R/W, byte strobes, SLVERR-while-busy
 tb_axi_lite_slave.v:69: $finish called at 280000 (1ps)
 ===== ACC_TOP (64x64 sweep) =====
+VCD info: dumpfile wave_tb_acc.vcd opened for output.
 ACC_TOP PASSED : 32768 outputs bit-exact (single 3x3 conv layer)
 tb_acc.v:86: $finish called at 277355000 (1ps)
 ALL MODULE TESTS PASSED

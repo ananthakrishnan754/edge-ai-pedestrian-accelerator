@@ -1,0 +1,1 @@
+"tb_addr_gen" -debug "typical" -s "tb_addr_gen_sim" 

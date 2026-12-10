@@ -78,4 +78,9 @@ module tb_pe;
             $display("PE TEST FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_pe.vcd");
+        $dumpvars(0, tb_pe);
+    end
 endmodule

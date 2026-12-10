@@ -1,0 +1,1 @@
+"tb_axi_lite_slave" -debug "typical" -s "tb_axi_lite_slave_sim" 

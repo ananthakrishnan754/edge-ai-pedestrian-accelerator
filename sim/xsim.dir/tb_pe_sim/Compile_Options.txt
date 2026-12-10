@@ -1,0 +1,1 @@
+"tb_pe" -debug "typical" -s "tb_pe_sim" 

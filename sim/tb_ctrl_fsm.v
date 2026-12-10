@@ -42,4 +42,9 @@ module tb_ctrl_fsm;
         else           $display("CTRL_FSM FAILED : %0d errors", errors);
         $finish;
     end
+
+    initial begin
+        $dumpfile("wave_tb_ctrl_fsm.vcd");
+        $dumpvars(0, tb_ctrl_fsm);
+    end
 endmodule
