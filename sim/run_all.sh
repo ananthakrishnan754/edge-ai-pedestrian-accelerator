@@ -23,4 +23,12 @@ python3 gen_acc_vectors.py
 iverilog -g2012 -o tb_acc.vvp ../rtl/pe.v ../rtl/systolic_array.v ../rtl/post_unit.v ../rtl/acc_top.v tb_acc.v
 vvp tb_acc.vvp
 
+echo "===== SRAM_IF ====="
+iverilog -g2012 -o tb_sram.vvp ../rtl/sram_if.v tb_sram_if.v
+vvp tb_sram.vvp
+
+echo "===== CTRL_FSM ====="
+iverilog -g2012 -o tb_ctrl.vvp ../rtl/ctrl_fsm.v tb_ctrl_fsm.v
+vvp tb_ctrl.vvp
+
 echo "ALL MODULE TESTS PASSED"

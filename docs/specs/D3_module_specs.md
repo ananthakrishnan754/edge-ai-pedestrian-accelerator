@@ -22,8 +22,8 @@ Global conventions:
 | 5 | `act_edge_buf` | `rtl/act_edge_buf.v` | ✅ | — | — |
 | 6 | `addr_gen` | `rtl/addr_gen.v` | ✅ | — | — |
 | 7 | `post_unit` | `rtl/post_unit.v` | ✅ | ✅ | ✅ (requant; pool/transpose pending) |
-| 8 | `sram_if` | `rtl/sram_if.v` | ✅ | — | — |
-| 9 | `ctrl_fsm` | `rtl/ctrl_fsm.v` | ✅ | — | — |
+| 8 | `sram_if` | `rtl/sram_if.v` | ✅ | ✅ | ✅ (behavioral SRAM) |
+| 9 | `ctrl_fsm` | `rtl/ctrl_fsm.v` | ✅ | ✅ | ✅ (loop sequencer) |
 | 10 | `axi_lite_slave` | `rtl/axi_lite_slave.v` | ✅ | — | — |
 | 11 | `acc_top` | `rtl/acc_top.v` | ✅ | — | — |
 

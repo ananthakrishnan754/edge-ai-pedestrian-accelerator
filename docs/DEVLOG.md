@@ -78,3 +78,22 @@ single- and multi-channel/multi-group)**.
 ```
 cd sim && ./run_all.sh   # PE + array + post (+ acc when wired in)
 ```
+
+---
+
+## Session 1b — control/memory modules
+
+### Step: `sram_if` (behavioral single-port SRAM)
+- 64-bit single-port, byte-enable write, synchronous 1-cycle read + rvalid.
+- **Why behavioral now:** OpenRAM macros are PD-stage; a behavioral model lets us verify
+  functionally and swap in real macros later without interface changes.
+- **Result:** `SRAM_IF PASSED` (full + byte-enable writes, 1-cycle read). First try.
+
+### Step: `ctrl_fsm` (loop sequencer)
+- Emits nested-loop sequence g -> y -> xtile -> tap and `done`. Standalone from the array so
+  the loop order is verifiable in isolation.
+- **Result:** `CTRL_FSM PASSED : 48 taps in correct nested order, done set` (NUMG2,H3,WT2,KT4).
+
+### Status
+Built + verified: **pe, systolic_array, post_unit (requant), acc_top (conv), sram_if, ctrl_fsm, rst_sync**.
+Still to write + verify: **act_edge_buf, addr_gen, axi_lite_slave**.
