@@ -40,11 +40,11 @@ module tb_acc #(
     endtask
 
     initial begin
-        $readmemh("in.hex", in_mem);
-        $readmemh("w.hex", w_mem);
-        $readmemh("bias.hex", b_mem);
-        $readmemh("exp.hex", exp_mem);
-        $readmemh("params.hex", param_mem);
+        $readmemh("acc_in.hex", in_mem);
+        $readmemh("acc_w.hex", w_mem);
+        $readmemh("acc_bias.hex", b_mem);
+        $readmemh("acc_exp.hex", exp_mem);
+        $readmemh("acc_params.hex", param_mem);
         M0 = $signed(param_mem[0][43:12]);
         n  = param_mem[0][9:4];
         relu_en = param_mem[0][3:0] != 0;

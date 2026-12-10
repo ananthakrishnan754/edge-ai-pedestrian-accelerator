@@ -44,9 +44,9 @@ w_lines = [w8(wgt[co][c][ky][kx]) for co in range(COUT) for c in range(CIN) for 
 b_lines = [f"{b & 0xFFFFFFFF:08x}" for b in bias]
 e_lines = [w8(v) for v in exp]
 
-open("in.hex", "w").write("\n".join(in_lines) + "\n")
-open("w.hex", "w").write("\n".join(w_lines) + "\n")
-open("bias.hex", "w").write("\n".join(b_lines) + "\n")
-open("exp.hex", "w").write("\n".join(e_lines) + "\n")
-open("params.hex", "w").write(f"{M0 & 0xFFFFFFFF:08x}{N:02x}{RELU:01x}\n")
+open("acc_in.hex", "w").write("\n".join(in_lines) + "\n")
+open("acc_w.hex", "w").write("\n".join(w_lines) + "\n")
+open("acc_bias.hex", "w").write("\n".join(b_lines) + "\n")
+open("acc_exp.hex", "w").write("\n".join(e_lines) + "\n")
+open("acc_params.hex", "w").write(f"{M0 & 0xFFFFFFFF:08x}{N:02x}{RELU:01x}\n")
 print(f"acc_top golden: H={H} W={W} CIN={CIN} COUT={COUT} in={len(in_lines)} w={len(w_lines)} out={len(e_lines)}")

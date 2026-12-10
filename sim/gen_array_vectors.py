@@ -22,13 +22,13 @@ def pack_bytes(vals):
         x |= (v & 0xFF) << (8 * b)
     return f"{x & 0xFFFFFFFFFFFFFFFF:016x}"
 
-with open("act.hex", "w") as f:
+with open("arr_act.hex", "w") as f:
     f.write("\n".join(pack_bytes(A[k]) for k in range(K)) + "\n")
-with open("wgt.hex", "w") as f:
+with open("arr_wgt.hex", "w") as f:
     f.write("\n".join(pack_bytes(W[k]) for k in range(K)) + "\n")
 
 acc = [[sum(A[k][i] * W[k][j] for k in range(K)) for j in range(8)] for i in range(8)]
-with open("exp.hex", "w") as f:
+with open("arr_exp.hex", "w") as f:
     lines = []
     for d in range(8):
         i = 7 - d

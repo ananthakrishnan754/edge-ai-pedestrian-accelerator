@@ -50,8 +50,8 @@ for _ in range(M):
     param_lines.append(f"{M0 & 0xFFFFFFFF:08x}{n:02x}{relu:01x}")
     exp_lines.append(pack8(exp))
 
-open("psum.hex", "w").write("\n".join(psum_lines) + "\n")
-open("bias.hex", "w").write("\n".join(bias_lines) + "\n")
-open("params.hex", "w").write("\n".join(param_lines) + "\n")
-open("exp.hex", "w").write("\n".join(exp_lines) + "\n")
+open("post_psum.hex", "w").write("\n".join(psum_lines) + "\n")
+open("post_bias.hex", "w").write("\n".join(bias_lines) + "\n")
+open("post_params.hex", "w").write("\n".join(param_lines) + "\n")
+open("post_exp.hex", "w").write("\n".join(exp_lines) + "\n")
 print(f"generated {M} post vectors")

@@ -1,0 +1,9 @@
+0.7
+2020.2
+Jun 16 2026
+11:12:08
+/home/ananthakrishnan/asic_CNN/rtl/acc_top.v,1796914228,systemVerilog,,/home/ananthakrishnan/asic_CNN/sim/tb_acc.v,,acc_top,,,,,,,,
+/home/ananthakrishnan/asic_CNN/rtl/pe.v,1796836946,systemVerilog,,/home/ananthakrishnan/asic_CNN/rtl/systolic_array.v,,pe,,,,,,,,
+/home/ananthakrishnan/asic_CNN/rtl/post_unit.v,1796837394,systemVerilog,,/home/ananthakrishnan/asic_CNN/rtl/acc_top.v,,post_unit,,,,,,,,
+/home/ananthakrishnan/asic_CNN/rtl/systolic_array.v,1796837281,systemVerilog,,/home/ananthakrishnan/asic_CNN/rtl/post_unit.v,,systolic_array,,,,,,,,
+/home/ananthakrishnan/asic_CNN/sim/tb_acc.v,1796838291,systemVerilog,,,,tb_acc,,,,,,,,

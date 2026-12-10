@@ -25,9 +25,9 @@ module tb_systolic_array;
     always #5 clk = ~clk;
 
     initial begin
-        $readmemh("act.hex", act_mem);
-        $readmemh("wgt.hex", wgt_mem);
-        $readmemh("exp.hex", exp_mem);
+        $readmemh("arr_act.hex", act_mem);
+        $readmemh("arr_wgt.hex", wgt_mem);
+        $readmemh("arr_exp.hex", exp_mem);
 
         rst_n = 0; mode = 0; act_in = 0; wgt_in = 0;
         repeat (2) @(posedge clk);

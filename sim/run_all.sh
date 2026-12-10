@@ -49,4 +49,6 @@ python3 gen_acc_vectors.py 64 64 1 8 >/dev/null
 iverilog -g2012 -Ptb_acc.H=64 -Ptb_acc.W=64 -Ptb_acc.CIN=1 -Ptb_acc.COUT=8 -o tb_acc64.vvp ../rtl/pe.v ../rtl/systolic_array.v ../rtl/post_unit.v ../rtl/acc_top.v tb_acc.v
 vvp tb_acc64.vvp
 
+python3 gen_acc_vectors.py >/dev/null   # restore default 8x8 conv vectors
+
 echo "ALL MODULE TESTS PASSED"

@@ -23,13 +23,13 @@ final_acc = exp[-1]          # acc_reg after M edges (used by drain test)
 def h8(x):  return f"{x & 0xFF:02x}"
 def h32(x): return f"{x & 0xFFFFFFFF:08x}"
 
-with open("a.hex", "w") as f:
+with open("pe_a.hex", "w") as f:
     f.write("\n".join(h8(x) for x in a) + "\n")
-with open("w.hex", "w") as f:
+with open("pe_w.hex", "w") as f:
     f.write("\n".join(h8(x) for x in w) + "\n")
-with open("exp.hex", "w") as f:
+with open("pe_exp.hex", "w") as f:
     f.write("\n".join(h32(x) for x in exp) + "\n")
-with open("final.hex", "w") as f:
+with open("pe_final.hex", "w") as f:
     f.write(h32(final_acc) + "\n")
 
 print(f"generated {M} vectors; final_acc={final_acc}")

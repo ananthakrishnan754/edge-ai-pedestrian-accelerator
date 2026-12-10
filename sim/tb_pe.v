@@ -30,10 +30,10 @@ module tb_pe;
     always #5 clk = ~clk;
 
     initial begin
-        $readmemh("a.hex",   a_mem);
-        $readmemh("w.hex",   w_mem);
-        $readmemh("exp.hex", exp_mem);
-        $readmemh("final.hex", final_mem);
+        $readmemh("pe_a.hex",   a_mem);
+        $readmemh("pe_w.hex",   w_mem);
+        $readmemh("pe_exp.hex", exp_mem);
+        $readmemh("pe_final.hex", final_mem);
 
         // reset
         rst_n = 0; mode = 0;

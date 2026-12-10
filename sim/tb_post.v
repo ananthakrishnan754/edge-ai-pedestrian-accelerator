@@ -31,10 +31,10 @@ module tb_post;
     always #5 clk = ~clk;
 
     initial begin
-        $readmemh("psum.hex", psum_mem);
-        $readmemh("bias.hex", bias_mem);
-        $readmemh("params.hex", param_mem);
-        $readmemh("exp.hex", exp_mem);
+        $readmemh("post_psum.hex", psum_mem);
+        $readmemh("post_bias.hex", bias_mem);
+        $readmemh("post_params.hex", param_mem);
+        $readmemh("post_exp.hex", exp_mem);
 
         rst_n = 0;
         repeat (2) @(posedge clk);
