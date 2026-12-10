@@ -64,3 +64,26 @@ For a fixed channel-group `g`, output row `y`, and x-tile `x0`:
 
 > Result: one 3×3 convolution layer (`stride 1`, `same` pad) — verified bit-exact for
 > 8×8, 8×16, and 64×64 inputs (see the consolidated report §7).
+
+## 3. Simulation waveform (iverilog → VCD → PNG)
+
+![PE waveform](diagrams/wave_pe.png)
+
+Captured from a real `iverilog` run: the PE testbench dumps a VCD (`$dumpvars`), which is
+rendered to a timing diagram. What it shows, cycle by cycle:
+
+- **clk** — 100 MHz system clock.
+- **mode** — `0` during compute, rises to `1` at **drain**.
+- **a_in / w_in** — the signed INT8 activation/weight taps streamed in.
+- **a_reg** — the PE's skew register; it **lags `a_in` by one cycle** (the systolic delay).
+- **acc_reg / acc_out** — the INT32 accumulator: `-10, -12, -16, -30, -60` as products
+  accumulate; at **drain** it outputs the final psum then clears to `0`
+  (`acc_reg <= acc_in`, with row-0 feeding `0`).
+
+Reproduce:
+```bash
+cd sim
+iverilog -g2012 -o wf_pe.vvp ../rtl/pe.v wf_pe.v && vvp wf_pe.vvp
+python3 vcd_to_png.py wf_pe.vcd ../docs/diagrams/wave_pe.png \
+    clk mode wf_pe.a_in wf_pe.w_in wf_pe.dut.a_reg wf_pe.dut.acc_reg wf_pe.dut.acc_out
+```
