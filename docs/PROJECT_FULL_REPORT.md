@@ -1,6 +1,6 @@
 # Edge AI Pedestrian Accelerator — Full Project Report
 
-_Generated 2026-12-10 · consolidated code + updates_
+_Generated 2026-12-11 · consolidated code + updates_
 
 An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian detection in autonomous vehicles. Target: **GF180MCU 180nm**, 8x8 output-stationary systolic array. All modules are implemented and bit-exact verified (see §1).
 
@@ -124,6 +124,23 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
   ├─ hs_err_pid143280.log
   ├─ hs_err_pid144038.log
   ├─ hs_err_pid144836.log
+  ├─ hs_err_pid158622.log
+  ├─ hs_err_pid160183.log
+  ├─ hs_err_pid161910.log
+  ├─ hs_err_pid18643.log
+  ├─ hs_err_pid19472.log
+  ├─ hs_err_pid21596.log
+  ├─ hs_err_pid24688.log
+  ├─ hs_err_pid26032.log
+  ├─ hs_err_pid27328.log
+  ├─ hs_err_pid27896.log
+  ├─ hs_err_pid28486.log
+  ├─ hs_err_pid29111.log
+  ├─ hs_err_pid29749.log
+  ├─ hs_err_pid30423.log
+  ├─ hs_err_pid31166.log
+  ├─ hs_err_pid31903.log
+  ├─ hs_err_pid32643.log
   ├─ pe_a.hex
   ├─ pe_exp.hex
   ├─ pe_final.hex
@@ -178,6 +195,23 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
   ├─ vivado_pid143280.str
   ├─ vivado_pid144038.str
   ├─ vivado_pid144836.str
+  ├─ vivado_pid158622.str
+  ├─ vivado_pid160183.str
+  ├─ vivado_pid161910.str
+  ├─ vivado_pid18643.str
+  ├─ vivado_pid19472.str
+  ├─ vivado_pid21596.str
+  ├─ vivado_pid24688.str
+  ├─ vivado_pid26032.str
+  ├─ vivado_pid27328.str
+  ├─ vivado_pid27896.str
+  ├─ vivado_pid28486.str
+  ├─ vivado_pid29111.str
+  ├─ vivado_pid29749.str
+  ├─ vivado_pid30423.str
+  ├─ vivado_pid31166.str
+  ├─ vivado_pid31903.str
+  ├─ vivado_pid32643.str
   ├─ wave.sh
   ├─ wave_tb_acc.vcd
   ├─ wave_tb_acc.vvp
@@ -204,16 +238,16 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
   ├─ xelab.pb
   ├─ xsim.jou
   ├─ xsim.log
-  ├─ xsim_141201.backup.jou
-  ├─ xsim_141201.backup.log
-  ├─ xsim_141876.backup.jou
-  ├─ xsim_141876.backup.log
-  ├─ xsim_142548.backup.jou
-  ├─ xsim_142548.backup.log
-  ├─ xsim_143280.backup.jou
-  ├─ xsim_143280.backup.log
-  ├─ xsim_144038.backup.jou
-  ├─ xsim_144038.backup.log
+  ├─ xsim_29111.backup.jou
+  ├─ xsim_29111.backup.log
+  ├─ xsim_29749.backup.jou
+  ├─ xsim_29749.backup.log
+  ├─ xsim_30423.backup.jou
+  ├─ xsim_30423.backup.log
+  ├─ xsim_31166.backup.jou
+  ├─ xsim_31166.backup.log
+  ├─ xsim_31903.backup.jou
+  ├─ xsim_31903.backup.log
   ├─ xvlog.log
   ├─ xvlog.pb
   ├─ .Xil/
@@ -240,6 +274,38 @@ An **ASIC (RTL-to-GDSII)** INT8 convolution accelerator for real-time pedestrian
     ├─ xsim-144038-ananthakrishnan-Predator-PHN16-72/
       ├─ .lpr
     ├─ xsim-144836-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-158622-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-160183-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-161910-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-19472-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-21596-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-24688-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-26032-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-27328-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-27896-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-28486-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-29111-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-29749-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-30423-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-31166-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-31903-ananthakrishnan-Predator-PHN16-72/
+      ├─ .lpr
+    ├─ xsim-32643-ananthakrishnan-Predator-PHN16-72/
       ├─ .lpr
   ├─ xsim.dir/
     ├─ xsim.version
